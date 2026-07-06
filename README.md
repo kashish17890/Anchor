@@ -117,8 +117,4 @@ pytest tests/ -v
 | UPD-01 | Patch Management | unattended-upgrades enabled |
 | LOG-01..02 | Logging & Auditing | auditd, rsyslog/journald present |
 
-## Roadmap
 
-- CIS Benchmark section-number mapping per check
-- Windows/macOS check modules behind the same `BaseCheck` interface
-- Scheduled scans with historical score tracking
