@@ -1,0 +1,16 @@
+[project]
+name = "anchor"
+version = "0.1.0"
+description = "Automated Linux system hardening scanner and remediation toolkit"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+anchor = "anchor.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["anchor*"]

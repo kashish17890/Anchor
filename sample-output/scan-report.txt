@@ -1,0 +1,88 @@
+Anchor Scan Report - vm
+Started: 2026-07-05T06:12:09.561495+00:00
+Hardening Score: 55.6%  (10 pass / 8 fail / 0 warn / 5 error / 3 skipped, 26 total)
+==============================================================================
+
+SSH Configuration
+-----------------
+  [ERR ] SSH-01  Root login over SSH is disabled
+         evidence: Could not read /etc/ssh/sshd_config
+  [ERR ] SSH-02  Password authentication over SSH is disabled (key-only access)
+         evidence: Could not read /etc/ssh/sshd_config
+  [ERR ] SSH-03  Legacy SSH protocol 1 is not enabled
+         evidence: Could not read /etc/ssh/sshd_config
+  [ERR ] SSH-04  Empty passwords are not permitted over SSH
+         evidence: Could not read /etc/ssh/sshd_config
+  [ERR ] SSH-05  SSH login attempts are rate-limited (MaxAuthTries <= 4)
+         evidence: Could not read /etc/ssh/sshd_config
+
+Firewall
+--------
+  [FAIL] FW-01  A host-based firewall (ufw) is installed
+         evidence: No firewall tool (ufw/firewalld/iptables) found
+         fix: Install ufw: apt install ufw
+  [SKIP] FW-02  Firewall is active and enabled
+         evidence: ufw not installed - see FW-01
+  [SKIP] FW-03  Default policy denies incoming traffic
+         evidence: ufw not installed - see FW-01
+
+Password Policy
+---------------
+  [PASS] PW-01  Password maximum age is set to 90 days or fewer
+         evidence: PASS_MAX_DAYS 90
+  [FAIL] PW-02  Minimum password length is enforced (>= 8 characters)
+         evidence: minlen=not set
+         fix: Add 'minlen=8' to the pam_pwquality line in /etc/pam.d/common-password.
+  [FAIL] PW-03  Accounts lock after repeated failed login attempts
+         evidence: No account lockout module (pam_faillock/pam_tally2) detected
+         fix: Configure pam_faillock in /etc/pam.d/common-auth to lock accounts after repeated failures.
+
+File Permissions
+----------------
+  [PASS] FP-01  /etc/passwd has safe permissions (world-readable, not writable)
+         evidence: /etc/passwd permissions: 644
+  [PASS] FP-02  /etc/shadow is not world-readable
+         evidence: /etc/shadow permissions: 640
+  [SKIP] FP-03  sshd_config is not world-writable
+         evidence: /etc/ssh/sshd_config does not exist on this system
+  [PASS] FP-04  /etc/gshadow is not world-readable
+         evidence: /etc/gshadow permissions: 640
+
+User Accounts
+-------------
+  [PASS] USR-01  Only one account (root) has UID 0
+         evidence: Only 'root' has UID 0
+  [PASS] USR-02  No accounts have an empty password field in /etc/shadow
+         evidence: No accounts with empty password fields
+  [FAIL] USR-03  System accounts do not have an interactive login shell
+         evidence: System accounts with a login shell: sync(/bin/sync), claude(/bin/bash)
+         fix: Set shell to /usr/sbin/nologin for non-human system accounts: usermod -s /usr/sbin/nologin <user>
+
+Kernel / Network Hardening
+--------------------------
+  [PASS] KRN-01  IPv4 source-routed packets are rejected
+         evidence: net.ipv4.conf.all.accept_source_route = 0
+  [FAIL] KRN-02  ICMP redirects are not accepted (protects against MITM route injection)
+         evidence: net.ipv4.conf.all.accept_redirects = 1 (expected 0)
+         fix: Add 'net.ipv4.conf.all.accept_redirects = 0' to /etc/sysctl.conf and run sysctl -p
+  [PASS] KRN-03  TCP SYN cookies are enabled (mitigates SYN flood attacks)
+         evidence: net.ipv4.tcp_syncookies = 1
+  [FAIL] KRN-04  Martian (spoofed/unroutable) packets are logged
+         evidence: net.ipv4.conf.all.log_martians = 0 (expected 1)
+         fix: Add 'net.ipv4.conf.all.log_martians = 1' to /etc/sysctl.conf and run sysctl -p
+  [PASS] KRN-05  IP forwarding is disabled (not acting as a router)
+         evidence: net.ipv4.ip_forward = 0
+
+Patch Management
+----------------
+  [FAIL] UPD-01  Automatic security updates are enabled
+         evidence: /etc/apt/apt.conf.d/20auto-upgrades missing or does not enable auto-upgrades
+         fix: apt install unattended-upgrades && dpkg-reconfigure -plow unattended-upgrades
+
+Logging & Auditing
+------------------
+  [FAIL] LOG-01  auditd is installed for kernel-level audit logging
+         evidence: auditd not installed
+         fix: apt install auditd audispd-plugins
+  [PASS] LOG-02  A system logging daemon (rsyslog/journald) is present
+         evidence: rsyslog or systemd-journald available

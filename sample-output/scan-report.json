@@ -1,0 +1,303 @@
+{
+  "hostname": "vm",
+  "started_at": "2026-07-05T06:12:09.607540+00:00",
+  "summary": {
+    "total_checks": 26,
+    "counts": {
+      "PASS": 10,
+      "FAIL": 8,
+      "WARN": 0,
+      "ERROR": 5,
+      "SKIPPED": 3
+    },
+    "hardening_score": 55.6
+  },
+  "results": [
+    {
+      "check_id": "SSH-01",
+      "category": "SSH Configuration",
+      "title": "Root login over SSH is disabled",
+      "status": "ERROR",
+      "severity": "HIGH",
+      "evidence": "Could not read /etc/ssh/sshd_config",
+      "remediation": "Ensure OpenSSH server is installed and readable.",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "SSH-02",
+      "category": "SSH Configuration",
+      "title": "Password authentication over SSH is disabled (key-only access)",
+      "status": "ERROR",
+      "severity": "MEDIUM",
+      "evidence": "Could not read /etc/ssh/sshd_config",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "SSH-03",
+      "category": "SSH Configuration",
+      "title": "Legacy SSH protocol 1 is not enabled",
+      "status": "ERROR",
+      "severity": "LOW",
+      "evidence": "Could not read /etc/ssh/sshd_config",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "SSH-04",
+      "category": "SSH Configuration",
+      "title": "Empty passwords are not permitted over SSH",
+      "status": "ERROR",
+      "severity": "HIGH",
+      "evidence": "Could not read /etc/ssh/sshd_config",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "SSH-05",
+      "category": "SSH Configuration",
+      "title": "SSH login attempts are rate-limited (MaxAuthTries <= 4)",
+      "status": "ERROR",
+      "severity": "LOW",
+      "evidence": "Could not read /etc/ssh/sshd_config",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "FW-01",
+      "category": "Firewall",
+      "title": "A host-based firewall (ufw) is installed",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "evidence": "No firewall tool (ufw/firewalld/iptables) found",
+      "remediation": "Install ufw: apt install ufw",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "FW-02",
+      "category": "Firewall",
+      "title": "Firewall is active and enabled",
+      "status": "SKIPPED",
+      "severity": "HIGH",
+      "evidence": "ufw not installed - see FW-01",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "FW-03",
+      "category": "Firewall",
+      "title": "Default policy denies incoming traffic",
+      "status": "SKIPPED",
+      "severity": "HIGH",
+      "evidence": "ufw not installed - see FW-01",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "PW-01",
+      "category": "Password Policy",
+      "title": "Password maximum age is set to 90 days or fewer",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "evidence": "PASS_MAX_DAYS 90",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "PW-02",
+      "category": "Password Policy",
+      "title": "Minimum password length is enforced (>= 8 characters)",
+      "status": "FAIL",
+      "severity": "MEDIUM",
+      "evidence": "minlen=not set",
+      "remediation": "Add 'minlen=8' to the pam_pwquality line in /etc/pam.d/common-password.",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "PW-03",
+      "category": "Password Policy",
+      "title": "Accounts lock after repeated failed login attempts",
+      "status": "FAIL",
+      "severity": "MEDIUM",
+      "evidence": "No account lockout module (pam_faillock/pam_tally2) detected",
+      "remediation": "Configure pam_faillock in /etc/pam.d/common-auth to lock accounts after repeated failures.",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "FP-01",
+      "category": "File Permissions",
+      "title": "/etc/passwd has safe permissions (world-readable, not writable)",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "evidence": "/etc/passwd permissions: 644",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "FP-02",
+      "category": "File Permissions",
+      "title": "/etc/shadow is not world-readable",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": "/etc/shadow permissions: 640",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "FP-03",
+      "category": "File Permissions",
+      "title": "sshd_config is not world-writable",
+      "status": "SKIPPED",
+      "severity": "MEDIUM",
+      "evidence": "/etc/ssh/sshd_config does not exist on this system",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "FP-04",
+      "category": "File Permissions",
+      "title": "/etc/gshadow is not world-readable",
+      "status": "PASS",
+      "severity": "HIGH",
+      "evidence": "/etc/gshadow permissions: 640",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "USR-01",
+      "category": "User Accounts",
+      "title": "Only one account (root) has UID 0",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": "Only 'root' has UID 0",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "USR-02",
+      "category": "User Accounts",
+      "title": "No accounts have an empty password field in /etc/shadow",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": "No accounts with empty password fields",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "USR-03",
+      "category": "User Accounts",
+      "title": "System accounts do not have an interactive login shell",
+      "status": "FAIL",
+      "severity": "MEDIUM",
+      "evidence": "System accounts with a login shell: sync(/bin/sync), claude(/bin/bash)",
+      "remediation": "Set shell to /usr/sbin/nologin for non-human system accounts: usermod -s /usr/sbin/nologin <user>",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "KRN-01",
+      "category": "Kernel / Network Hardening",
+      "title": "IPv4 source-routed packets are rejected",
+      "status": "PASS",
+      "severity": "HIGH",
+      "evidence": "net.ipv4.conf.all.accept_source_route = 0",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "KRN-02",
+      "category": "Kernel / Network Hardening",
+      "title": "ICMP redirects are not accepted (protects against MITM route injection)",
+      "status": "FAIL",
+      "severity": "MEDIUM",
+      "evidence": "net.ipv4.conf.all.accept_redirects = 1 (expected 0)",
+      "remediation": "Add 'net.ipv4.conf.all.accept_redirects = 0' to /etc/sysctl.conf and run sysctl -p",
+      "fixable": true,
+      "fix_applied": false
+    },
+    {
+      "check_id": "KRN-03",
+      "category": "Kernel / Network Hardening",
+      "title": "TCP SYN cookies are enabled (mitigates SYN flood attacks)",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "evidence": "net.ipv4.tcp_syncookies = 1",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "KRN-04",
+      "category": "Kernel / Network Hardening",
+      "title": "Martian (spoofed/unroutable) packets are logged",
+      "status": "FAIL",
+      "severity": "LOW",
+      "evidence": "net.ipv4.conf.all.log_martians = 0 (expected 1)",
+      "remediation": "Add 'net.ipv4.conf.all.log_martians = 1' to /etc/sysctl.conf and run sysctl -p",
+      "fixable": true,
+      "fix_applied": false
+    },
+    {
+      "check_id": "KRN-05",
+      "category": "Kernel / Network Hardening",
+      "title": "IP forwarding is disabled (not acting as a router)",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "evidence": "net.ipv4.ip_forward = 0",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "UPD-01",
+      "category": "Patch Management",
+      "title": "Automatic security updates are enabled",
+      "status": "FAIL",
+      "severity": "MEDIUM",
+      "evidence": "/etc/apt/apt.conf.d/20auto-upgrades missing or does not enable auto-upgrades",
+      "remediation": "apt install unattended-upgrades && dpkg-reconfigure -plow unattended-upgrades",
+      "fixable": true,
+      "fix_applied": false
+    },
+    {
+      "check_id": "LOG-01",
+      "category": "Logging & Auditing",
+      "title": "auditd is installed for kernel-level audit logging",
+      "status": "FAIL",
+      "severity": "MEDIUM",
+      "evidence": "auditd not installed",
+      "remediation": "apt install auditd audispd-plugins",
+      "fixable": false,
+      "fix_applied": false
+    },
+    {
+      "check_id": "LOG-02",
+      "category": "Logging & Auditing",
+      "title": "A system logging daemon (rsyslog/journald) is present",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "evidence": "rsyslog or systemd-journald available",
+      "remediation": "",
+      "fixable": false,
+      "fix_applied": false
+    }
+  ]
+}
