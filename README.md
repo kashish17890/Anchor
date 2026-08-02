@@ -18,7 +18,7 @@ turns that checklist into code: every check is a small, testable, read-only
 Python class that inspects real system state and reports PASS/FAIL/WARN
 with the exact evidence it found and, where possible, the exact fix.
 
-## Architecture in Anchor
+## Architecture 
 
 ```
 anchor/
